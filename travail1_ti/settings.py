@@ -124,17 +124,6 @@ else : # Pour garder la configuration PostgreSQL d'origine de trvail
             "PORT": os.environ.get("DB_PORT", "5432"),
         }
     }
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "travelhub"),
-        "USER": os.environ.get("DB_USER", "traveluser"),
-        "PASSWORD": os.environ.get("DB_PASSWORD", "1234"),
-        "HOST": os.environ.get("DB_HOST", "localhost"),
-        "PORT": os.environ.get("DB_PORT", "5432"),
-        "OPTIONS": {"sslmode": os.environ.get("DB_SSLMODE", "prefer")},
-    },
-}
 
 
 # Password validation
