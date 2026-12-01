@@ -1,5 +1,7 @@
 
+import { useState } from "react";
 
+type Status = "planifie" | " en_cours" | "termine" | "annule"
 function App() {
 
   return (
