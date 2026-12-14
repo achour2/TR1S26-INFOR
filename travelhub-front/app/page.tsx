@@ -6,9 +6,21 @@ import { buttonVariants } from "@/components/ui/button";
 // Next.js la génère une seule fois au build (rendu statique, SSG).
 
 const POINTS = [
-  { icon: Map, titre: "Itinéraire complet", texte: "Voyages, destinations et activités, reliés entre eux." },
-  { icon: CloudSun, titre: "Infos utiles", texte: "Météo du séjour et informations sur le pays de chaque étape." },
-  { icon: ShieldCheck, titre: "Vos données", texte: "Connexion sécurisée : chacun ne voit que ses propres voyages." },
+  {
+    icon: Map,
+    titre: "Planification intelligente",
+    texte: "Centralisez vos destinations, trajets et activités pour un voyage parfaitement organisé."
+  },
+  {
+    icon: CloudSun,
+    titre: "Tout ce qu'il faut savoir",
+    texte: "Météo, informations locales et conseils utiles disponibles en quelques clics."
+  },
+  {
+    icon: ShieldCheck,
+    titre: "Protection de vos données",
+    texte: "Une connexion sécurisée garantit la confidentialité de tous vos itinéraires."
+  },
 ];
 
 export default function Home() {
