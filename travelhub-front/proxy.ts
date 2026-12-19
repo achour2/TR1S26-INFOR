@@ -1,13 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Next.js 16 : l'ancien « middleware.ts » s'appelle « proxy.ts ».
+
 // Il s'exécute avant chaque page protégée et gère les trois cas exigés :
 //   token absent → login · token expiré → rafraîchi avec le refresh token · refresh invalide → login.
 
 const ACCESS_MAX_AGE = 60 * 5; // = ACCESS_TOKEN_LIFETIME de SimpleJWT
 
 export async function proxy(request: NextRequest) {
-  // Le cookie access_token expire en même temps que le JWT : s'il est là, le token est encore valide.
+
+    // Page d'accueil : un utilisateur connecté va directement à son tableau de bord
+  if (request.nextUrl.pathname === "/") {
+    const connecte = request.cookies.has("access_token") || request.cookies.has("refresh_token");
+    return connecte ? NextResponse.redirect(new URL("/dashboard", request.url)) : NextResponse.next();
+  }
+    // Le cookie access_token expire en même temps que le JWT : s'il est là, le token est encore valide.
   if (request.cookies.get("access_token")) return NextResponse.next();
 
   const refresh = request.cookies.get("refresh_token")?.value;
@@ -44,5 +50,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/voyages/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/voyages/:path*"],
 };
+
